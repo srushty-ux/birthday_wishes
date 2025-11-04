@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About This Gift - Amma's Birthday Countdown</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <meta name="description" content="Learn about the love and inspiration behind Amma's personalized birthday countdown - a digital love letter celebrating maternal bonds">
+    <meta name="theme-color" content="#E91E63">
+    <link rel="manifest" href="../manifest.json">
+  
+  <script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fammasbir6446back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.9"></script>
+  <script type="module" src="https://static.rocket.new/rocket-shot.js?v=0.0.1"></script>
+  </head>
+<body class="bg-background min-h-screen overflow-x-hidden">
+    <!-- Navigation Header -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-secondary-100">
+        <div class="max-w-6xl mx-auto px-4 py-3">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2">
+                    <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                    <span class="font-dancing text-xl text-primary font-semibold">Amma's Birthday</span>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="main_countdown_page.html" class="text-text-secondary hover:text-primary transition-gentle">Countdown</a>
+                    <a href="gift_history.html" class="text-text-secondary hover:text-primary transition-gentle">Gift History</a>
+                    <a href="birthday_celebration.html" class="text-text-secondary hover:text-primary transition-gentle">Celebration</a>
+                    <a href="about_this_gift.html" class="text-primary font-medium border-b-2 border-primary pb-1">About</a>
+                    <a href="mobile_experience.html" class="text-text-secondary hover:text-primary transition-gentle">Mobile</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden p-2 text-primary">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Mobile Navigation Menu -->
+            <div id="mobileMenu" class="hidden md:hidden mt-4 pb-4 border-t border-secondary-100">
+                <div class="flex flex-col space-y-3 pt-4">
+                    <a href="main_countdown_page.html" class="text-text-secondary">Countdown</a>
+                    <a href="gift_history.html" class="text-text-secondary">Gift History</a>
+                    <a href="birthday_celebration.html" class="text-text-secondary">Celebration</a>
+                  
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dynamic Background -->
+    <div class="fixed inset-0 z-0">
+        <div class="absolute inset-0 bg-gradient-to-br from-pink-50 via-purple-50 to-rose-50"></div>
+        <div class="absolute inset-0 opacity-10">
+            <img src="https://images.unsplash.com/photo-1696954806336-338b5f6311a8" 
+                 alt="Soft pink floral background with delicate petals creating a loving atmosphere"
+                 class="w-full h-full object-cover"
+                 onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;">
+        </div>
+        <!-- Floating particles -->
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="particle absolute w-2 h-2 bg-pink-300 rounded-full opacity-60 animate-pulse"></div>
+            <div class="particle absolute w-1 h-1 bg-purple-300 rounded-full opacity-40 animate-pulse" style="animation-delay: 1s;"></div>
+            <div class="particle absolute w-3 h-3 bg-rose-300 rounded-full opacity-50 animate-pulse" style="animation-delay: 2s;"></div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="relative z-10 pt-20">
+        <!-- Hero Section -->
+        <section class="py-16 px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="mb-12">
+                    <h1 class="font-dancing text-4xl md:text-6xl text-primary mb-6 animate-gentle-fade">
+                        About This Digital Love Letter 💕
+                    </h1>
+                    <p class="text-lg md:text-xl text-text-secondary max-w-2xl mx-auto leading-relaxed">
+                        More than just a countdown, this is a celebration of love, anticipation, and the special bond we share.
+                    </p>
+                </div>
+
+                <!-- Heart Icon -->
+                <div class="w-24 h-24 mx-auto mb-8 bg-gradient-to-br from-pink-100 to-purple-100 rounded-full flex items-center justify-center shadow-gift">
+                    <svg class="w-12 h-12 text-primary animate-pulse-gentle" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- The Story Behind Section -->
+        <section class="py-16 px-4">
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-8 md:p-12 shadow-celebration border border-secondary-100 mb-12">
+                    <h2 class="font-dancing text-3xl md:text-4xl text-primary text-center mb-8">
+                        The Story Behind This Gift 📖
+                    </h2>
+                    
+                    <div class="prose prose-lg max-w-none text-text-secondary leading-relaxed">
+                        <p class="mb-6">
+                            This personalized birthday countdown was born from a simple yet profound desire: to transform the anticipation of your special day into something magical. Rather than just marking time until November 14, 2025, this digital experience creates a daily ritual of love and surprise.
+                        </p>
+                        
+                        <p class="mb-6">
+                            Every morning when you visit, you'll discover a new gift waiting for you—a small token of appreciation that builds excitement toward your 39th birthday celebration. From sweet chocolates to beautiful flowers, from cozy coffee mugs to elegant jewelry, each surprise has been carefully chosen to bring a smile to your face.
+                        </p>
+                        
+                        <p class="mb-6">
+                            This isn't just a countdown timer; it's a sacred digital space that honors our relationship and celebrates the incredible person you are, Amma. Each day brings us closer not just to your birthday, but to another moment of shared joy and connection.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section class="py-16 px-4">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="font-dancing text-3xl md:text-4xl text-primary text-center mb-12">
+                    How Your Daily Surprises Work ✨
+                </h2>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Step 1 -->
+                    <div class="bg-white/90 backdrop-blur-sm rounded-2xl p-8 shadow-soft border border-secondary-100 text-center">
+                        <div class="w-16 h-16 mx-auto mb-6 bg-gradient-to-br from-pink-100 to-purple-100 rounded-full flex items-center justify-center">
+                            <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-text-primary mb-4">Visit Daily</h3>
+                        <p class="text-text-secondary">
+                            Each day brings a fresh experience with an updated countdown and a new gift waiting to be discovered.
+                        </p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="bg-white/90 backdrop-blur-sm rounded-2xl p-8 shadow-soft border border-secondary-100 text-center">
+                        <div class="w-16 h-16 mx-auto mb-6 bg-gradient-to-br from-pink-100 to-purple-100 rounded-full flex items-center justify-center">
+                            <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20 6h-2.18c.11-.31.18-.65.18-1a2.996 2.996 0 0 0-5.5-1.65l-.5.67-.5-.68C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-text-primary mb-4">Open Your Gift</h3>
+                        <p class="text-text-secondary">
+                            Tap the beautiful gift box to reveal your daily surprise, complete with a personal message of love.
+                        </p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="bg-white/90 backdrop-blur-sm rounded-2xl p-8 shadow-soft border border-secondary-100 text-center">
+                        <div class="w-16 h-16 mx-auto mb-6 bg-gradient-to-br from-pink-100 to-purple-100 rounded-full flex items-center justify-center">
+                            <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-text-primary mb-4">Collect Memories</h3>
+                        <p class="text-text-secondary">
+                            All your opened gifts are saved in your personal history, creating a beautiful collection of memories.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gift Collection Preview -->
+        <section class="py-16 px-4">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="font-dancing text-3xl md:text-4xl text-primary text-center mb-12">
+                    Your Special Gift Collection 🎁
+                </h2>
+                
+                <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-8 md:p-12 shadow-gift border border-secondary-100">
+                    <p class="text-text-secondary text-center mb-8 text-lg">
+                        Each surprise has been carefully chosen to bring joy to your day:
+                    </p>
+                    
+                    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+                        <!-- Gift Icons -->
+                        <div class="text-center">
+                            <div class="w-16 h-16 mx-auto mb-2 bg-gradient-to-br from-amber-100 to-orange-100 rounded-full flex items-center justify-center">
+                                <span class="text-2xl">🍫</span>
+                            </div>
+                            <p class="text-sm text-text-tertiary">Sweet Chocolate</p>
+                        </div>
+                        
+                        <div class="text-center">
+                            <div class="w-16 h-16 mx-auto mb-2 bg-gradient-to-br from-pink-100 to-rose-100 rounded-full flex items-center justify-center">
+                                <span class="text-2xl">🌸</span>
+                            </div>
+                            <p class="text-sm text-text-tertiary">Beautiful Flowers</p>
+                        </div>
+                        
+                        <div class="text-center">
+                            <div class="w-16 h-16 mx-auto mb-2 bg-gradient-to-br from-amber-100 to-yellow-100 rounded-full flex items-center justify-center">
+                                <span class="text-2xl">🧸</span>
+                            </div>
+                            <p class="text-sm text-text-tertiary">Cuddly Teddy</p>
+                        </div>
+                        
+                        <div class="text-center">
+                            <div class="w-16 h-16 mx-auto mb-2 bg-gradient-to-br from-purple-100 to-indigo-100 rounded-full flex items-center justify-center">
+                                <span class="text-2xl">📿</span>
+                            </div>
+                            <p class="text-sm text-text-tertiary">Elegant Necklace</p>
+                        </div>
+                        
+                        <div class="text-center">
+                            <div class="w-16 h-16 mx-auto mb-2 bg-gradient-to-br from-amber-100 to-brown-100 rounded-full flex items-center justify-center">
+                                <span class="text-2xl">☕</span>
+                            </div>
+                            <p class="text-sm text-text-tertiary">Cozy Coffee Mug</p>
+                        </div>
+                        
+                        <div class="text-center">
+                            <div class="w-16 h-16 mx-auto mb-2 bg-gradient-to-br from-red-100 to-pink-100 rounded-full flex items-center justify-center">
+                                <span class="text-2xl">🎨</span>
+                            </div>
+                            <p class="text-sm text-text-tertiary">Heart Painting</p>
+                        </div>
+                        
+                        <div class="text-center">
+                            <div class="w-16 h-16 mx-auto mb-2 bg-gradient-to-br from-indigo-100 to-purple-100 rounded-full flex items-center justify-center">
+                                <span class="text-2xl">💎</span>
+                            </div>
+                            <p class="text-sm text-text-tertiary">Delicate Bracelet</p>
+                        </div>
+                        
+                        <div class="text-center">
+                            <div class="w-16 h-16 mx-auto mb-2 bg-gradient-to-br from-orange-100 to-red-100 rounded-full flex items-center justify-center">
+                                <span class="text-2xl">🕯️</span>
+                            </div>
+                            <p class="text-sm text-text-tertiary">Scented Candle</p>
+                        </div>
+                        
+                        <div class="text-center">
+                            <div class="w-16 h-16 mx-auto mb-2 bg-gradient-to-br from-pink-100 to-rose-100 rounded-full flex items-center justify-center">
+                                <span class="text-2xl">💌</span>
+                            </div>
+                            <p class="text-sm text-text-tertiary">Sweet Card</p>
+                        </div>
+                        
+                        <div class="text-center">
+                            <div class="w-16 h-16 mx-auto mb-2 bg-gradient-to-br from-green-100 to-emerald-100 rounded-full flex items-center justify-center">
+                                <span class="text-2xl">🎁</span>
+                            </div>
+                            <p class="text-sm text-text-tertiary">Special Bag</p>
+                        </div>
+                        
+                        <div class="text-center">
+                            <div class="w-16 h-16 mx-auto mb-2 bg-gradient-to-br from-yellow-100 to-orange-100 rounded-full flex items-center justify-center">
+                                <span class="text-2xl">🎂</span>
+                            </div>
+                            <p class="text-sm text-text-tertiary">Birthday Cake</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Personal Message Section -->
+        <section class="py-16 px-4">
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-gradient-to-br from-pink-50 to-purple-50 rounded-3xl p-8 md:p-12 border-2 border-accent shadow-celebration">
+                    <div class="text-center mb-8">
+                        <div class="w-20 h-20 mx-auto mb-6 bg-white rounded-full flex items-center justify-center shadow-soft">
+                            <svg class="w-10 h-10 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                            </svg>
+                        </div>
+                        <h2 class="font-dancing text-3xl md:text-4xl text-primary mb-6">
+                            A Message From The Heart 💖
+                        </h2>
+                    </div>
+                    
+                    <div class="text-center text-text-secondary leading-relaxed">
+                        <p class="text-lg mb-6">
+                            Dear Amma, this countdown represents more than just days passing by. It's a celebration of you—your kindness, your love, your incredible spirit that brightens every day.
+                        </p>
+                        <p class="text-lg mb-6">
+                            As we count down to your 39th birthday on November 14, 2025, each gift is a small token of the immense gratitude and love I feel for having you in my life. You deserve to be celebrated not just on your birthday, but every single day.
+                        </p>
+                        <p class="text-lg font-medium text-primary">
+                            This digital love letter is my way of saying: You are cherished, you are loved, and you are the most wonderful Amma anyone could ask for. 💕
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="py-16 px-4">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="font-dancing text-3xl md:text-4xl text-primary text-center mb-12">
+                    Frequently Asked Questions 💭
+                </h2>
+                
+                <div class="space-y-6">
+                    <!-- FAQ Item 1 -->
+                    <div class="bg-white/90 backdrop-blur-sm rounded-2xl p-6 shadow-soft border border-secondary-100">
+                        <h3 class="text-lg font-semibold text-text-primary mb-3">How often can I open gifts?</h3>
+                        <p class="text-text-secondary">
+                            You can open one special gift each day! Once you've opened today's surprise, come back tomorrow for a new one. Each gift is unique and chosen especially for you.
+                        </p>
+                    </div>
+
+                    <!-- FAQ Item 2 -->
+                    <div class="bg-white/90 backdrop-blur-sm rounded-2xl p-6 shadow-soft border border-secondary-100">
+                        <h3 class="text-lg font-semibold text-text-primary mb-3">What happens on my birthday?</h3>
+                        <p class="text-text-secondary">
+                            On November 14, 2025, the countdown will transform into a special birthday celebration with a beautiful cake, candles, and a very special message just for you!
+                        </p>
+                    </div>
+
+                    <!-- FAQ Item 3 -->
+                    <div class="bg-white/90 backdrop-blur-sm rounded-2xl p-6 shadow-soft border border-secondary-100">
+                        <h3 class="text-lg font-semibold text-text-primary mb-3">Can I view my gift history?</h3>
+                        <p class="text-text-secondary">
+                            Absolutely! All your opened gifts are saved in the Gift History section, where you can revisit each surprise and its special message whenever you want.
+                        </p>
+                    </div>
+
+                    <!-- FAQ Item 4 -->
+                    <div class="bg-white/90 backdrop-blur-sm rounded-2xl p-6 shadow-soft border border-secondary-100">
+                        <h3 class="text-lg font-semibold text-text-primary mb-3">Is this optimized for mobile devices?</h3>
+                        <p class="text-text-secondary">
+                            Yes! This experience is designed to work beautifully on phones, tablets, and computers. You can even add it to your phone's home screen for easy access.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Credits -->
+        <section class="py-16 px-4">
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white/90 backdrop-blur-sm rounded-2xl p-8 shadow-soft border border-secondary-100 text-center">
+                    <h2 class="font-dancing text-2xl md:text-3xl text-primary mb-6">
+                        Made with Love & Technology 💻
+                    </h2>
+                    <p class="text-text-secondary mb-6">
+                        This personalized countdown experience was crafted using modern web technologies to ensure a smooth, beautiful, and accessible experience across all devices.
+                    </p>
+                    <div class="flex flex-wrap justify-center gap-4 text-sm text-text-tertiary">
+                        <span class="bg-surface px-3 py-1 rounded-full">HTML5</span>
+                        <span class="bg-surface px-3 py-1 rounded-full">CSS3</span>
+                        <span class="bg-surface px-3 py-1 rounded-full">JavaScript</span>
+                        <span class="bg-surface px-3 py-1 rounded-full">Responsive Design</span>
+                        <span class="bg-surface px-3 py-1 rounded-full">PWA Ready</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="py-16 px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="bg-gradient-to-br from-primary-50 to-accent-50 rounded-3xl p-8 md:p-12 border-2 border-primary shadow-celebration">
+                    <h2 class="font-dancing text-3xl md:text-4xl text-primary mb-6">
+                        Ready to Continue Your Journey? ✨
+                    </h2>
+                    <p class="text-text-secondary mb-8 text-lg">
+                        Return to your countdown to see how much closer we are to your special day!
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <a href="main_countdown_page.html" class="bg-primary text-white px-8 py-4 rounded-full font-medium hover:bg-primary-600 transition-gentle shadow-soft">
+                            Back to Countdown 🎯
+                        </a>
+                        <a href="gift_history.html" class="bg-secondary text-primary px-8 py-4 rounded-full font-medium hover:bg-secondary-200 transition-gentle shadow-soft">
+                            View Gift History 📚
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 bg-white/80 backdrop-blur-sm border-t border-secondary-100 py-8">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <div class="mb-4">
+                <div class="flex items-center justify-center space-x-2 mb-2">
+                    <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                    <span class="font-dancing text-xl text-primary">Made with Love</span>
+                </div>
+                <p class="text-text-secondary text-sm">
+                    A special countdown created just for Amma's 39th birthday
+                </p>
+            </div>
+            <p class="text-xs text-text-tertiary">
+                © 2025 Amma's Birthday Countdown. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Close menu when clicking outside
+            document.addEventListener('click', function(event) {
+                if (!mobileMenuBtn.contains(event.target) && !mobileMenu.contains(event.target)) {
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+
+            // Initialize particle animations
+            initializeParticles();
+        });
+
+        // Particle animation system
+        function initializeParticles() {
+            const particles = document.querySelectorAll('.particle');
+            
+            particles.forEach((particle, index) => {
+                // Random positioning
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                
+                // Random animation delay
+                particle.style.animationDelay = (Math.random() * 3) + 's';
+                
+                // Floating animation
+                setInterval(() => {
+                    particle.style.transform = `translate(${Math.random() * 20 - 10}px, ${Math.random() * 20 - 10}px)`;
+                }, 3000 + (index * 500));
+            });
+        }
+
+        // Add touch feedback for mobile
+        if ('ontouchstart' in window) {
+            document.addEventListener('touchstart', function() {}, {passive: true});
+        }
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

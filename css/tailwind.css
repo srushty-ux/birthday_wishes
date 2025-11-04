@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Primary Colors */
+  --color-primary: #E91E63; /* pink-500 */
+  --color-primary-50: #FCE4EC; /* pink-50 */
+  --color-primary-100: #F8BBD9; /* pink-100 */
+  --color-primary-200: #F48FB1; /* pink-200 */
+  --color-primary-300: #F06292; /* pink-300 */
+  --color-primary-400: #EC407A; /* pink-400 */
+  --color-primary-500: #E91E63; /* pink-500 */
+  --color-primary-600: #D81B60; /* pink-600 */
+  --color-primary-700: #C2185B; /* pink-700 */
+  --color-primary-800: #AD1457; /* pink-800 */
+  --color-primary-900: #880E4F; /* pink-900 */
+
+  /* Secondary Colors */
+  --color-secondary: #F8BBD9; /* pink-100 */
+  --color-secondary-50: #FDF2F8; /* pink-50 */
+  --color-secondary-100: #F8BBD9; /* pink-100 */
+  --color-secondary-200: #F48FB1; /* pink-200 */
+  --color-secondary-300: #F06292; /* pink-300 */
+
+  /* Accent Colors */
+  --color-accent: #FF6B9D; /* pink-400 */
+  --color-accent-50: #FFF0F5; /* pink-50 */
+  --color-accent-100: #FFE4E1; /* pink-100 */
+  --color-accent-200: #FFCCCB; /* pink-200 */
+  --color-accent-300: #FF6B9D; /* pink-300 */
+
+  /* Background Colors */
+  --color-background: #FFF8FC; /* rose-50 */
+  --color-background-50: #FFF8FC; /* rose-50 */
+  --color-background-100: #FEF7F0; /* rose-100 */
+
+  /* Surface Colors */
+  --color-surface: #F3E5F5; /* purple-50 */
+  --color-surface-50: #F3E5F5; /* purple-50 */
+  --color-surface-100: #E1BEE7; /* purple-100 */
+  --color-surface-200: #CE93D8; /* purple-200 */
+
+  /* Text Colors */
+  --color-text-primary: #2D1B2E; /* purple-900 */
+  --color-text-secondary: #6D4C7D; /* purple-600 */
+  --color-text-tertiary: #9C7AA5; /* purple-400 */
+
+  /* Status Colors */
+  --color-success: #4CAF50; /* green-500 */
+  --color-success-50: #E8F5E8; /* green-50 */
+  --color-success-100: #C8E6C9; /* green-100 */
+  --color-success-500: #4CAF50; /* green-500 */
+
+  --color-warning: #FF9800; /* orange-500 */
+  --color-warning-50: #FFF3E0; /* orange-50 */
+  --color-warning-100: #FFE0B2; /* orange-100 */
+  --color-warning-500: #FF9800; /* orange-500 */
+
+  --color-error: #E57373; /* red-300 */
+  --color-error-50: #FFEBEE; /* red-50 */
+  --color-error-100: #FFCDD2; /* red-100 */
+  --color-error-300: #E57373; /* red-300 */
+
+  /* Shadow Variables */
+  --shadow-gift-box: 0 4px 20px rgba(233, 30, 99, 0.1);
+  --shadow-celebration: 0 8px 32px rgba(233, 30, 99, 0.15);
+  --shadow-soft: 0 2px 8px rgba(233, 30, 99, 0.08);
+}
+
+@layer base {
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 600;
+  }
+
+  .font-accent {
+    font-family: 'Dancing Script', cursive;
+  }
+
+  .font-cta {
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 500;
+  }
+}
+
+@layer components {
+  .gift-box-shadow {
+    box-shadow: var(--shadow-gift-box);
+  }
+
+  .celebration-shadow {
+    box-shadow: var(--shadow-celebration);
+  }
+
+  .soft-shadow {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .transition-gentle {
+    transition: all 300ms ease-out;
+  }
+
+  .transition-celebration {
+    transition: all 800ms ease-out;
+  }
+
+  .border-gentle {
+    border: 2px solid var(--color-secondary);
+  }
+
+  .border-gift {
+    border: 2px solid var(--color-accent);
+  }
+}
+
+@layer utilities {
+  .text-maternal {
+    color: var(--color-text-primary);
+  }
+
+  .text-gentle {
+    color: var(--color-text-secondary);
+  }
+
+  .bg-maternal-warmth {
+    background-color: var(--color-background);
+  }
+
+  .bg-gentle-surface {
+    background-color: var(--color-surface);
+  }
+}

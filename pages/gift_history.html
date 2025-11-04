@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gift History - Amma's Birthday Countdown</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <meta name="description" content="Archive of all opened birthday gifts and surprises for Amma's 39th birthday countdown">
+    <meta name="theme-color" content="#E91E63">
+  
+  <script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fammasbir6446back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.9"></script>
+  <script type="module" src="https://static.rocket.new/rocket-shot.js?v=0.0.1"></script>
+  </head>
+<body class="bg-background min-h-screen overflow-x-hidden">
+    <!-- Navigation Header -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-secondary-100">
+        <div class="max-w-6xl mx-auto px-4 py-3">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2">
+                    <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                    <span class="font-dancing text-xl text-primary font-semibold">Amma's Birthday</span>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="main_countdown_page.html" class="text-text-secondary hover:text-primary transition-gentle">Countdown</a>
+                    <a href="gift_history.html" class="text-primary font-medium border-b-2 border-primary pb-1">Gift History</a>
+                    <a href="birthday_celebration.html" class="text-text-secondary hover:text-primary transition-gentle">Celebration</a>
+                   
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden p-2 text-primary">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Mobile Navigation Menu -->
+            <div id="mobileMenu" class="hidden md:hidden mt-4 pb-4 border-t border-secondary-100">
+                <div class="flex flex-col space-y-3 pt-4">
+                    <a href="main_countdown_page.html" class="text-text-secondary">Countdown</a>
+                    <a href="gift_history.html" class="text-primary font-medium">Gift History</a>
+                    <a href="birthday_celebration.html" class="text-text-secondary">Celebration</a>
+                    
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dynamic Background -->
+    <div class="fixed inset-0 z-0">
+        <div class="absolute inset-0 bg-gradient-to-br from-pink-50 via-purple-50 to-rose-50"></div>
+        <div class="absolute inset-0 opacity-10">
+            <img src="https://images.unsplash.com/photo-1723557812991-b865bf75dc0f" 
+                 alt="Soft pink floral background with delicate petals"
+                 class="w-full h-full object-cover"
+                 onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;">
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="relative z-10 pt-20">
+        <!-- Header Section -->
+        <section class="py-12 px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <h1 class="font-dancing text-4xl md:text-6xl text-primary mb-4 animate-gentle-fade">
+                    Your Gift Collection 💝
+                </h1>
+                <p class="text-lg md:text-xl text-text-secondary font-medium mb-8">
+                    Every surprise opened with love, every moment treasured forever
+                </p>
+                
+                <!-- Progress Bar -->
+                <div class="bg-white/90 backdrop-blur-sm rounded-2xl p-6 shadow-soft border border-secondary-100 mb-8">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-text-secondary font-medium">Journey Progress</span>
+                        <span id="progressText" class="text-primary font-semibold">0 of 11 gifts opened</span>
+                    </div>
+                    <div class="w-full bg-secondary-100 rounded-full h-3">
+                        <div id="progressBar" class="bg-gradient-to-r from-primary to-accent h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filter and Search Section -->
+        <section class="py-6 px-4">
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white/90 backdrop-blur-sm rounded-2xl p-6 shadow-soft border border-secondary-100 mb-8">
+                    <div class="flex flex-col md:flex-row gap-4 items-center justify-between">
+                        <!-- Search Bar -->
+                        <div class="relative flex-1 max-w-md">
+                            <svg class="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-text-tertiary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
+                            <input type="text" id="searchInput" placeholder="Search gifts or messages..." 
+                                   class="w-full pl-10 pr-4 py-3 rounded-full border border-secondary-200 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-gentle">
+                        </div>
+                        
+                        <!-- Filter Buttons -->
+                        <div class="flex gap-2 flex-wrap">
+                            <button id="filterAll" class="filter-btn active px-4 py-2 rounded-full text-sm font-medium transition-gentle bg-primary text-white">
+                                All Gifts
+                            </button>
+                            <button id="filterOpened" class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition-gentle bg-secondary text-primary hover:bg-secondary-200">
+                                Opened
+                            </button>
+                            <button id="filterUpcoming" class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition-gentle bg-secondary text-primary hover:bg-secondary-200">
+                                Upcoming
+                            </button>
+                        </div>
+                        
+                        <!-- Export Button -->
+                        <button id="exportBtn" class="flex items-center space-x-2 px-4 py-2 bg-accent text-white rounded-full font-medium hover:bg-accent-300 transition-gentle shadow-soft">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                            <span>Export</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timeline Section -->
+        <section class="py-8 px-4">
+            <div class="max-w-4xl mx-auto">
+                <!-- Empty State -->
+                <div id="emptyState" class="text-center py-16">
+                    <div class="w-24 h-24 mx-auto mb-6 bg-gradient-to-br from-pink-100 to-purple-100 rounded-full flex items-center justify-center">
+                        <svg class="w-12 h-12 text-text-tertiary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-text-secondary mb-4">No Gifts Opened Yet</h3>
+                    <p class="text-text-tertiary mb-6 max-w-md mx-auto">
+                        Start your journey by opening your first daily surprise! Each gift is a special moment waiting to be discovered.
+                    </p>
+                    <a href="main_countdown_page.html" class="inline-block bg-primary text-white px-6 py-3 rounded-full font-medium hover:bg-primary-600 transition-gentle shadow-soft">
+                        Open Today's Gift 🎁
+                    </a>
+                </div>
+
+                <!-- Gift Timeline -->
+                <div id="giftTimeline" class="space-y-6">
+                    <!-- Timeline items will be dynamically inserted here -->
+                </div>
+
+                <!-- Load More Button -->
+                <div id="loadMoreSection" class="hidden text-center mt-12">
+                    <button id="loadMoreBtn" class="bg-secondary text-primary px-8 py-3 rounded-full font-medium hover:bg-secondary-200 transition-gentle shadow-soft">
+                        Load More Gifts
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistics Section -->
+        <section class="py-12 px-4">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="font-dancing text-3xl md:text-4xl text-primary text-center mb-8">
+                    Your Journey Statistics 📊
+                </h2>
+                
+                <div class="grid md:grid-cols-3 gap-6">
+                    <!-- Total Gifts -->
+                    <div class="bg-white/90 backdrop-blur-sm rounded-2xl p-6 shadow-soft border border-secondary-100 text-center">
+                        <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-pink-100 to-purple-100 rounded-full flex items-center justify-center">
+                            <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20 6h-2.18c.11-.31.18-.65.18-1a2.996 2.996 0 0 0-5.5-1.65l-.5.67-.5-.68C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-primary mb-2" id="totalGifts">0</h3>
+                        <p class="text-text-secondary">Total Gifts</p>
+                    </div>
+
+                    <!-- Days Active -->
+                    <div class="bg-white/90 backdrop-blur-sm rounded-2xl p-6 shadow-soft border border-secondary-100 text-center">
+                        <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-pink-100 to-purple-100 rounded-full flex items-center justify-center">
+                            <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M9 11H7v6h2v-6zm4 0h-2v6h2v-6zm4 0h-2v6h2v-6zm2-7h-3V2h-2v2H8V2H6v2H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H3V9h14v11z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-primary mb-2" id="daysActive">0</h3>
+                        <p class="text-text-secondary">Days Active</p>
+                    </div>
+
+                    <!-- Favorite Gift -->
+                    <div class="bg-white/90 backdrop-blur-sm rounded-2xl p-6 shadow-soft border border-secondary-100 text-center">
+                        <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-pink-100 to-purple-100 rounded-full flex items-center justify-center">
+                            <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-primary mb-2" id="favoriteGift">None Yet</h3>
+                        <p class="text-text-secondary">Most Recent</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 bg-white/80 backdrop-blur-sm border-t border-secondary-100 py-8">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <div class="mb-4">
+                <div class="flex items-center justify-center space-x-2 mb-2">
+                    <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                    <span class="font-dancing text-xl text-primary">Made with Love</span>
+                </div>
+                <p class="text-text-secondary text-sm">
+                    A special countdown created just for Amma's 39th birthday
+                </p>
+            </div>
+            <p class="text-xs text-text-tertiary">
+                © 2025 Amma's Birthday Countdown. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Gift Detail Modal -->
+    <div id="giftModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-3xl p-8 max-w-md w-full shadow-celebration animate-gentle-fade">
+                <div class="text-center">
+                    <div id="modalGiftIcon" class="w-20 h-20 mx-auto mb-4 bg-gradient-to-br from-pink-100 to-purple-100 rounded-full flex items-center justify-center">
+                        <!-- Gift icon will be inserted here -->
+                    </div>
+                    <h3 id="modalGiftName" class="text-2xl font-semibold text-primary mb-4"></h3>
+                    <p id="modalGiftMessage" class="text-text-secondary mb-4"></p>
+                    <p id="modalGiftDate" class="text-sm text-text-tertiary mb-6"></p>
+                    
+                    <div class="flex gap-3 justify-center">
+                        <button id="shareGiftBtn" class="flex items-center space-x-2 px-4 py-2 bg-accent text-white rounded-full font-medium hover:bg-accent-300 transition-gentle">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z"></path>
+                            </svg>
+                            <span>Share</span>
+                        </button>
+                        <button id="closeModalBtn" class="px-6 py-2 bg-secondary text-primary rounded-full font-medium hover:bg-secondary-200 transition-gentle">
+                            Close
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Gift data with hand-drawn style descriptions
+        const gifts = [
+            {
+                id: 1,
+                name: "Sweet Chocolate",
+                icon: "🍫",
+                message: "A little sweetness to brighten your day, just like you brighten mine every day! 💕",
+                svg: `<svg class="w-10 h-10 text-amber-600" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`,
+                category: "sweet"
+            },
+            {
+                id: 2,
+                name: "Beautiful Flowers",
+                icon: "🌸",
+                message: "Fresh blooms as beautiful as your smile, Amma. You deserve all the beauty in the world! 🌺",
+                svg: `<svg class="w-10 h-10 text-pink-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 22c4.97 0 9-4.03 9-9-4.97 0-9 4.03-9 9zM5.6 10.25c0-1.45 1.18-2.63 2.63-2.63C9.68 7.62 11.1 6.2 11.1 4.75S9.68 1.87 8.23 1.87c-1.45 0-2.63 1.18-2.63 2.63 0 1.45-1.18 2.63-2.63 2.63S.34 8.58.34 10.03s1.18 2.63 2.63 2.63c1.45 0 2.63 1.18 2.63 2.63z"/></svg>`,
+                category: "nature"
+            },
+            {
+                id: 3,
+                name: "Cuddly Teddy Bear",
+                icon: "🧸",
+                message: "A warm hug in teddy form! For all the times I can't be there to hug you myself. 🤗",
+                svg: `<svg class="w-10 h-10 text-amber-700" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>`,
+                category: "comfort"
+            },
+            {
+                id: 4,
+                name: "Elegant Necklace",
+                icon: "𓊆𓊇",
+                message: "Something precious for someone precious. You shine brighter than any jewel, Amma! ✨",
+                svg: `<svg class="w-10 h-10 text-purple-600" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`,
+                category: "jewelry"
+            },
+            {
+                id: 5,
+                name: "Cozy Coffee Mug",
+                icon: "☕",
+                message: "For your morning coffee moments and peaceful reflections. May every sip bring you joy! ☕",
+                svg: `<svg class="w-10 h-10 text-amber-800" fill="currentColor" viewBox="0 0 24 24"><path d="M2 21h20v-2H2v2zM20 8H4V6h16v2zM18.5 3h-13C4.67 3 4 3.67 4 4.5S4.67 6 5.5 6h13c.83 0 1.5-.67 1.5-1.5S19.33 3 18.5 3z"/></svg>`,
+                category: "comfort"
+            },
+            {
+                id: 6,
+                name: "Heart Painting",
+                icon: "🎨",
+                message: "Art from the heart, painted with all my love for you! 🎨",
+                svg: `<svg class="w-10 h-10 text-red-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`,
+                category: "art"
+            },
+            {
+                id: 7,
+                name: "Delicate Bracelet",
+                icon: "۝",
+                message: "A gentle reminder of how much you mean to me, to wear close to your heart. 💖",
+                svg: `<svg class="w-10 h-10 text-indigo-600" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`,
+                category: "jewelry"
+            },
+            {
+                id: 8,
+                name: "Scented Candle",
+                icon: "🕯️",
+                message: "Light and warmth for your peaceful moments. May it fill your space with serenity! 🕯️",
+                svg: `<svg class="w-10 h-10 text-orange-500" fill="currentColor" viewBox="0 0 24 24"><path d="M9.37 5.51C9.19 6.15 9.1 6.82 9.1 7.5c0 4.08 2.05 7.69 5.2 9.83-.13-.13-.26-.27-.38-.41C12.73 15.81 12 14.15 12 12.5c0-1.65.73-3.31 1.92-4.42.12-.14.25-.28.38-.41C11.15 5.81 9.1 2.2 9.1 7.5c0-.68.09-1.35.27-1.99z"/></svg>`,
+                category: "comfort"
+            },
+            {
+                id: 9,
+                name: "Sweet Greeting Card",
+                icon: "💌",
+                message: "Words from my heart to yours. Love you Amma! 💌",
+                svg: `<svg class="w-10 h-10 text-pink-600" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>`,
+                category: "message"
+            },
+            {
+                id: 10,
+                name: "Bag",
+                icon: "👜",
+                message: "May this bag hold not just essentials, but also moments of joy and memories worth keeping!",
+                svg: `<svg class="w-10 h-10 text-green-600" fill="currentColor" viewBox="0 0 24 24"><path d="M20 6h-2.18c.11-.31.18-.65.18-1a2.996 2.996 0 0 0-5.5-1.65l-.5.67-.5-.68C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2z"/></svg>`,
+                category: "surprise"
+            },
+            {
+                id: 11,
+                name: "Birthday Cake",
+                icon: "🎂",
+                message: "The sweetest celebration for the sweetest person! Happy birthday, Amma! 🎂",
+                svg: `<svg class="w-10 h-10 text-yellow-600" fill="currentColor" viewBox="0 0 24 24"><path d="M12 6c1.11 0 2-.9 2-2 0-.38-.1-.73-.29-1.03L12 0l-1.71 2.97c-.19.3-.29.65-.29 1.03 0 1.1.89 2 2 2zm4.6 9.99l-1.07-1.07-1.08 1.07c-1.3 1.3-3.58 1.31-4.89 0l-1.07-1.07L7.4 15.99c-.59.59-1.54.59-2.12 0-.59-.59-.59-1.54 0-2.12l1.07-1.07L5.28 11.73c-.59-.59-.59-1.54 0-2.12.59-.59 1.54-.59 2.12 0l1.07 1.07 1.08-1.07c1.3-1.3 3.58-1.31 4.89 0l1.07 1.07 1.07-1.07c.59-.59 1.54-.59 2.12 0 .59.59.59 1.54 0 2.12L17.65 12.8l1.07 1.07c.59.59.59 1.54 0 2.12-.59.59-1.54.59-2.12 0z"/></svg>`,
+                category: "celebration"
+            }
+        ];
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeMobileMenu();
+            loadGiftHistory();
+            initializeFilters();
+            initializeSearch();
+            initializeModal();
+            updateStatistics();
+        });
+
+        // Mobile menu functionality
+        function initializeMobileMenu() {
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Close menu when clicking outside
+            document.addEventListener('click', function(event) {
+                if (!mobileMenuBtn.contains(event.target) && !mobileMenu.contains(event.target)) {
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        }
+
+        // Load and display gift history
+        function loadGiftHistory() {
+            const openedGifts = JSON.parse(localStorage.getItem('openedGifts') || '{}');
+            const timeline = document.getElementById('giftTimeline');
+            const emptyState = document.getElementById('emptyState');
+            
+            const openedGiftsList = Object.entries(openedGifts).map(([date, gift]) => ({
+                ...gift,
+                openedDate: date,
+                openedAt: gift.openedAt
+            })).sort((a, b) => new Date(b.openedAt) - new Date(a.openedAt));
+
+            if (openedGiftsList.length === 0) {
+                emptyState.style.display = 'block';
+                timeline.style.display = 'none';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+            timeline.style.display = 'block';
+
+            // Update progress
+            updateProgress(openedGiftsList.length);
+
+            // Create timeline items
+            timeline.innerHTML = openedGiftsList.map((gift, index) => createTimelineItem(gift, index)).join('');
+
+            // Add click listeners for gift cards
+            document.querySelectorAll('.gift-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const giftId = parseInt(this.dataset.giftId);
+                    const gift = openedGiftsList.find(g => g.id === giftId);
+                    if (gift) {
+                        showGiftModal(gift);
+                    }
+                });
+            });
+        }
+
+        // Create timeline item HTML
+        function createTimelineItem(gift, index) {
+            const openedDate = new Date(gift.openedAt);
+            const formattedDate = openedDate.toLocaleDateString('en-US', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            const timeAgo = getTimeAgo(openedDate);
+
+            return `
+                <div class="gift-card relative bg-white/90 backdrop-blur-sm rounded-2xl p-6 shadow-soft border border-secondary-100 hover:shadow-gift transition-all duration-300 hover:-translate-y-1 cursor-pointer" data-gift-id="${gift.id}">
+                    <!-- Timeline connector -->
+                    ${index < gifts.length - 1 ? `
+                        <div class="absolute left-1/2 transform -translate-x-1/2 -bottom-3 w-0.5 h-6 bg-gradient-to-b from-primary to-transparent"></div>
+                    ` : ''}
+                    
+                    <div class="flex flex-col md:flex-row items-start md:items-center gap-6">
+                        <!-- Gift Icon -->
+                        <div class="flex-shrink-0">
+                            <div class="w-16 h-16 bg-gradient-to-br from-pink-100 to-purple-100 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+                                ${gift.svg}
+                            </div>
+                        </div>
+                        
+                        <!-- Gift Details -->
+                        <div class="flex-1">
+                            <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-3">
+                                <h3 class="text-xl font-semibold text-primary mb-2 md:mb-0">${gift.name}</h3>
+                                <div class="flex flex-col md:items-end">
+                                    <span class="text-sm text-text-tertiary">${formattedDate}</span>
+                                    <span class="text-xs text-text-tertiary">${timeAgo}</span>
+                                </div>
+                            </div>
+                            <p class="text-text-secondary leading-relaxed mb-4">${gift.message}</p>
+                            
+                            <!-- Action Buttons -->
+                            <div class="flex gap-3">
+                                <button class="share-btn flex items-center space-x-2 px-4 py-2 bg-accent text-white rounded-full text-sm font-medium hover:bg-accent-300 transition-gentle" data-gift-id="${gift.id}">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z"></path>
+                                    </svg>
+                                    <span>Share</span>
+                                </button>
+                                <button class="px-4 py-2 bg-secondary text-primary rounded-full text-sm font-medium hover:bg-secondary-200 transition-gentle">
+                                    View Details
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Update progress bar
+        function updateProgress(openedCount) {
+            const totalGifts = gifts.length;
+            const percentage = (openedCount / totalGifts) * 100;
+            
+            document.getElementById('progressBar').style.width = `${percentage}%`;
+            document.getElementById('progressText').textContent = `${openedCount} of ${totalGifts} gifts opened`;
+        }
+
+        // Get time ago string
+        function getTimeAgo(date) {
+            const now = new Date();
+            const diffInSeconds = Math.floor((now - date) / 1000);
+            
+            if (diffInSeconds < 60) return 'Just now';
+            if (diffInSeconds < 3600) return `${Math.floor(diffInSeconds / 60)} minutes ago`;
+            if (diffInSeconds < 86400) return `${Math.floor(diffInSeconds / 3600)} hours ago`;
+            if (diffInSeconds < 604800) return `${Math.floor(diffInSeconds / 86400)} days ago`;
+            
+            return date.toLocaleDateString();
+        }
+
+        // Initialize filter functionality
+        function initializeFilters() {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Update active state
+                    filterBtns.forEach(b => {
+                        b.classList.remove('active', 'bg-primary', 'text-white');
+                        b.classList.add('bg-secondary', 'text-primary');
+                    });
+                    
+                    this.classList.add('active', 'bg-primary', 'text-white');
+                    this.classList.remove('bg-secondary', 'text-primary');
+                    
+                    // Apply filter
+                    const filter = this.id.replace('filter', '').toLowerCase();
+                    applyFilter(filter);
+                });
+            });
+        }
+
+        // Apply filter to gift list
+        function applyFilter(filter) {
+            const giftCards = document.querySelectorAll('.gift-card');
+            const openedGifts = JSON.parse(localStorage.getItem('openedGifts') || '{}');
+            
+            giftCards.forEach(card => {
+                const giftId = parseInt(card.dataset.giftId);
+                const isOpened = Object.values(openedGifts).some(gift => gift.id === giftId);
+                
+                let show = true;
+                
+                if (filter === 'opened' && !isOpened) show = false;
+                if (filter === 'upcoming' && isOpened) show = false;
+                
+                card.style.display = show ? 'block' : 'none';
+            });
+        }
+
+        // Initialize search functionality
+        function initializeSearch() {
+            const searchInput = document.getElementById('searchInput');
+            
+            searchInput.addEventListener('input', function() {
+                const query = this.value.toLowerCase();
+                const giftCards = document.querySelectorAll('.gift-card');
+                
+                giftCards.forEach(card => {
+                    const giftName = card.querySelector('h3').textContent.toLowerCase();
+                    const giftMessage = card.querySelector('p').textContent.toLowerCase();
+                    
+                    const matches = giftName.includes(query) || giftMessage.includes(query);
+                    card.style.display = matches ? 'block' : 'none';
+                });
+            });
+        }
+
+        // Initialize modal functionality
+        function initializeModal() {
+            const modal = document.getElementById('giftModal');
+            const closeBtn = document.getElementById('closeModalBtn');
+            const shareBtn = document.getElementById('shareGiftBtn');
+            
+            closeBtn.addEventListener('click', hideGiftModal);
+            shareBtn.addEventListener('click', shareCurrentGift);
+            
+            // Close modal when clicking outside
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    hideGiftModal();
+                }
+            });
+        }
+
+        // Show gift modal
+        function showGiftModal(gift) {
+            const modal = document.getElementById('giftModal');
+            const openedDate = new Date(gift.openedAt);
+            
+            document.getElementById('modalGiftIcon').innerHTML = gift.svg;
+            document.getElementById('modalGiftName').textContent = gift.name;
+            document.getElementById('modalGiftMessage').textContent = gift.message;
+            document.getElementById('modalGiftDate').textContent = `Opened on ${openedDate.toLocaleDateString('en-US', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            })}`;
+            
+            modal.classList.remove('hidden');
+            modal.dataset.currentGift = JSON.stringify(gift);
+        }
+
+        // Hide gift modal
+        function hideGiftModal() {
+            document.getElementById('giftModal').classList.add('hidden');
+        }
+
+        // Share current gift
+        function shareCurrentGift() {
+            const modal = document.getElementById('giftModal');
+            const gift = JSON.parse(modal.dataset.currentGift || '{}');
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: `${gift.name} - Amma's Birthday Gift`,
+                    text: gift.message,
+                    url: window.location.href
+                });
+            } else {
+                // Fallback: copy to clipboard
+                const text = `${gift.name}: ${gift.message}`;
+                navigator.clipboard.writeText(text).then(() => {
+                    alert('Gift details copied to clipboard!');
+                });
+            }
+        }
+
+        // Update statistics
+        function updateStatistics() {
+            const openedGifts = JSON.parse(localStorage.getItem('openedGifts') || '{}');
+            const openedGiftsList = Object.values(openedGifts);
+            
+            document.getElementById('totalGifts').textContent = openedGiftsList.length;
+            
+            // Calculate days active
+            const uniqueDates = [...new Set(Object.keys(openedGifts))];
+            document.getElementById('daysActive').textContent = uniqueDates.length;
+            
+            // Most recent gift
+            if (openedGiftsList.length > 0) {
+                const mostRecent = openedGiftsList.sort((a, b) => new Date(b.openedAt) - new Date(a.openedAt))[0];
+                document.getElementById('favoriteGift').textContent = mostRecent.name;
+            }
+        }
+
+        // Export functionality
+        document.getElementById('exportBtn').addEventListener('click', function() {
+            const openedGifts = JSON.parse(localStorage.getItem('openedGifts') || '{}');
+            const openedGiftsList = Object.entries(openedGifts).map(([date, gift]) => ({
+                ...gift,
+                openedDate: date,
+                openedAt: gift.openedAt
+            }));
+            
+            if (openedGiftsList.length === 0) {
+                alert('No gifts to export yet! Open some gifts first.');
+                return;
+            }
+            
+            // Create exportable data
+            const exportData = {
+                title: "Amma's Birthday Gift Collection",
+                exportDate: new Date().toISOString(),
+                totalGifts: openedGiftsList.length,
+                gifts: openedGiftsList.map(gift => ({
+                    name: gift.name,
+                    message: gift.message,
+                    openedDate: new Date(gift.openedAt).toLocaleDateString(),
+                    category: gift.category || 'general'
+                }))
+            };
+            
+            // Download as JSON
+            const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'ammas-gift-collection.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        });
+
+        // Add touch feedback for mobile
+        if ('ontouchstart' in window) {
+            document.addEventListener('touchstart', function() {}, {passive: true});
+        }
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

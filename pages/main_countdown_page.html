@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amma's Birthday Countdown - Main</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <meta name="description" content="A loving countdown to Amma's 39th birthday on November 14, 2025, with daily surprises and gifts">
+    <meta name="theme-color" content="#E91E63">
+    <link rel="manifest" href="../manifest.json">
+  
+  <script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fammasbir6446back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.9"></script>
+  <script type="module" src="https://static.rocket.new/rocket-shot.js?v=0.0.1"></script>
+  </head>
+<body class="bg-background min-h-screen overflow-x-hidden">
+    <!-- Navigation Header -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-secondary-100">
+        <div class="max-w-6xl mx-auto px-4 py-3">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2">
+                    <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                    <span class="font-dancing text-xl text-primary font-semibold">Amma's Birthday</span>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="main_countdown_page.html" class="text-primary font-medium border-b-2 border-primary pb-1">Countdown</a>
+                    <a href="gift_history.html" class="text-text-secondary hover:text-primary transition-gentle">Gift History</a>
+                    <a href="birthday_celebration.html" class="text-text-secondary hover:text-primary transition-gentle">Celebration</a>
+                    
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden p-2 text-primary">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Mobile Navigation Menu -->
+            <div id="mobileMenu" class="hidden md:hidden mt-4 pb-4 border-t border-secondary-100">
+                <div class="flex flex-col space-y-3 pt-4">
+                    <a href="main_countdown_page.html" class="text-primary font-medium">Countdown</a>
+                    <a href="gift_history.html" class="text-text-secondary">Gift History</a>
+                    <a href="birthday_celebration.html" class="text-text-secondary">Celebration</a>
+
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dynamic Background -->
+    <div id="dynamicBackground" class="fixed inset-0 z-0 transition-all duration-1000 ease-in-out">
+        <div class="absolute inset-0 bg-gradient-to-br from-pink-50 via-purple-50 to-rose-50"></div>
+        <div class="absolute inset-0 opacity-20">
+            <img id="backgroundImage" 
+                 src="https://images.unsplash.com/photo-1723557812991-b865bf75dc0f" 
+                 alt="Soft pink floral background with delicate petals"
+                 class="w-full h-full object-cover"
+                 onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;">
+        </div>
+        <!-- Floating particles -->
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="particle absolute w-2 h-2 bg-pink-300 rounded-full opacity-60 animate-pulse"></div>
+            <div class="particle absolute w-1 h-1 bg-purple-300 rounded-full opacity-40 animate-pulse" style="animation-delay: 1s;"></div>
+            <div class="particle absolute w-3 h-3 bg-rose-300 rounded-full opacity-50 animate-pulse" style="animation-delay: 2s;"></div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="relative z-10 pt-20">
+        <!-- Hero Section with Countdown -->
+        <section class="min-h-screen flex flex-col items-center justify-center px-4 py-12">
+            <div class="text-center max-w-4xl mx-auto">
+                <!-- Greeting Message -->
+                <div class="mb-8">
+                    <h1 class="font-dancing text-4xl md:text-6xl text-primary mb-4 animate-gentle-fade">
+                        Happy Almost Birthday, Amma! 💕
+                    </h1>
+                    <p id="countdownMessage" class="text-lg md:text-xl text-text-secondary font-medium">
+                        Another day closer to your special day!
+                    </p>
+                </div>
+
+                <!-- Countdown Timer -->
+                <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-8 md:p-12 shadow-celebration mb-12 border border-secondary-100">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
+                        <!-- Days -->
+                        <div class="text-center">
+                            <div id="days" class="text-4xl md:text-6xl font-bold text-primary mb-2">--</div>
+                            <div class="text-sm md:text-base text-text-secondary font-medium uppercase tracking-wide">Days</div>
+                        </div>
+                        <!-- Hours -->
+                        <div class="text-center">
+                            <div id="hours" class="text-4xl md:text-6xl font-bold text-primary mb-2">--</div>
+                            <div class="text-sm md:text-base text-text-secondary font-medium uppercase tracking-wide">Hours</div>
+                        </div>
+                        <!-- Minutes -->
+                        <div class="text-center">
+                            <div id="minutes" class="text-4xl md:text-6xl font-bold text-primary mb-2">--</div>
+                            <div class="text-sm md:text-base text-text-secondary font-medium uppercase tracking-wide">Minutes</div>
+                        </div>
+                        <!-- Seconds -->
+                        <div class="text-center">
+                            <div id="seconds" class="text-4xl md:text-6xl font-bold text-primary mb-2">--</div>
+                            <div class="text-sm md:text-base text-text-secondary font-medium uppercase tracking-wide">Seconds</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Target Date Display -->
+                    <div class="mt-8 pt-6 border-t border-secondary-100">
+                        <p class="text-text-secondary text-center">
+                            Until <span class="font-semibold text-primary">November 14, 2025</span> - Your 39th Birthday! 🎂
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Daily Gift Section -->
+                <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-8 md:p-12 shadow-gift border border-secondary-100">
+                    <h2 class="font-dancing text-3xl md:text-4xl text-primary mb-6 text-center">
+                        Today's Little Surprise 🎁
+                    </h2>
+                    
+                    <div class="flex flex-col items-center">
+                        <!-- Gift Box -->
+                        <div id="giftBox" class="relative cursor-pointer group mb-6 transform transition-all duration-300 hover:scale-105">
+                            <div class="w-32 h-32 md:w-40 md:h-40 bg-gradient-to-br from-pink-200 to-purple-200 rounded-2xl shadow-gift border-2 border-accent flex items-center justify-center relative overflow-hidden">
+                                <!-- Gift Box Ribbon -->
+                                <div class="absolute inset-0">
+                                    <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-4 h-full bg-accent opacity-80"></div>
+                                    <div class="absolute left-0 top-1/2 transform -translate-y-1/2 w-full h-4 bg-accent opacity-80"></div>
+                                </div>
+                                <!-- Gift Icon -->
+                                <svg class="w-12 h-12 md:w-16 md:h-16 text-white z-10 group-hover:animate-pulse" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                            </div>
+                            <!-- Click instruction -->
+                            <div class="absolute -bottom-8 left-1/2 transform -translate-x-1/2 text-sm text-text-tertiary animate-pulse">
+                                Tap to open! ✨
+                            </div>
+                        </div>
+
+                        <!-- Gift Reveal Area -->
+                        <div id="giftReveal" class="hidden text-center animate-gentle-fade">
+                            <div class="mb-4">
+                                <div id="giftIcon" class="w-20 h-20 mx-auto mb-4 flex items-center justify-center bg-gradient-to-br from-pink-100 to-purple-100 rounded-full">
+                                    <!-- Gift icon will be inserted here -->
+                                </div>
+                                <h3 id="giftName" class="text-xl md:text-2xl font-semibold text-primary mb-2"></h3>
+                                <p id="giftMessage" class="text-text-secondary max-w-md mx-auto"></p>
+                            </div>
+                            <button id="newGiftBtn" class="bg-primary text-white px-6 py-3 rounded-full font-medium hover:bg-primary-600 transition-gentle shadow-soft">
+                                Get Tomorrow's Surprise! 🌟
+                            </button>
+                        </div>
+
+                        <!-- Already Opened Message -->
+                        <div id="alreadyOpened" class="hidden text-center">
+                            <div class="mb-4">
+                                <div class="w-20 h-20 mx-auto mb-4 flex items-center justify-center bg-gradient-to-br from-green-100 to-emerald-100 rounded-full">
+                                    <svg class="w-10 h-10 text-success" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                                    </svg>
+                                </div>
+                                <h3 class="text-xl md:text-2xl font-semibold text-success mb-2">Today's Gift Opened! ✅</h3>
+                                <p class="text-text-secondary max-w-md mx-auto mb-4">
+                                    You've already discovered today's surprise! Come back tomorrow for another special gift. 💕
+                                </p>
+                                <a href="gift_history.html" class="inline-block bg-secondary text-primary px-6 py-3 rounded-full font-medium hover:bg-secondary-200 transition-gentle shadow-soft">
+                                    View Gift History 📚
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Navigation Section -->
+          <!-- Birthday Celebration Card -->
+                     <section class="flex items-center justify-center min-h-screen">
+  <div class="max-w-4xl mx-auto flex flex-col items-center justify-center text-center">
+    <!-- your content -->
+  
+        <section class="py-16 px-4">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="font-dancing text-3xl md:text-4xl text-primary text-center mb-12">
+                    Explore More Love 💖
+                </h2>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Gift History Card -->
+                    <a href="gift_history.html" class="group bg-white/90 backdrop-blur-sm rounded-2xl p-6 shadow-soft border border-secondary-100 hover:shadow-gift transition-all duration-300 hover:-translate-y-1">
+                        <div class="text-center">
+                            <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-pink-100 to-purple-100 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-semibold text-text-primary mb-2">Gift History</h3>
+                            <p class="text-sm text-text-secondary">See all your opened surprises</p>
+                        </div>
+                    </a>
+
+                   
+                    <a href="birthday_celebration.html" class="group bg-white/90 backdrop-blur-sm rounded-2xl p-6 shadow-soft border border-secondary-100 hover:shadow-gift transition-all duration-300 hover:-translate-y-1">
+                        <div class="text-center">
+                            <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-pink-100 to-purple-100 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 6c1.11 0 2-.9 2-2 0-.38-.1-.73-.29-1.03L12 0l-1.71 2.97c-.19.3-.29.65-.29 1.03 0 1.1.89 2 2 2zm4.6 9.99l-1.07-1.07-1.08 1.07c-1.3 1.3-3.58 1.31-4.89 0l-1.07-1.07L7.4 15.99c-.59.59-1.54.59-2.12 0-.59-.59-.59-1.54 0-2.12l1.07-1.07L5.28 11.73c-.59-.59-.59-1.54 0-2.12.59-.59 1.54-.59 2.12 0l1.07 1.07 1.08-1.07c1.3-1.3 3.58-1.31 4.89 0l1.07 1.07 1.07-1.07c.59-.59 1.54-.59 2.12 0 .59.59.59 1.54 0 2.12L17.65 12.8l1.07 1.07c.59.59.59 1.54 0 2.12-.59.59-1.54.59-2.12 0z"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-semibold text-text-primary mb-2">Celebration</h3>
+                            <p class="text-sm text-text-secondary">Preview the big day!</p>
+                        </div>
+                    </a>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 bg-white/80 backdrop-blur-sm border-t border-secondary-100 py-8">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <div class="mb-4">
+                <div class="flex items-center justify-center space-x-2 mb-2">
+                    <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                    <span class="font-dancing text-xl text-primary">Made with Love</span>
+                </div>
+                <p class="text-text-secondary text-sm">
+                    A special countdown created just for Amma's 39th birthday
+                </p>
+            </div>
+            <p class="text-xs text-text-tertiary">
+                © 2025 Amma's Birthday Countdown. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Gift data with hand-drawn style descriptions
+        const gifts = [
+            {
+                name: "Sweet Chocolate",
+                icon: "🍫",
+                message: "A little sweetness to brighten your day, just like you brighten mine every day! 💕",
+                svg: `<svg class="w-10 h-10 text-amber-600" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`
+            },
+            {
+                name: "Beautiful Flowers",
+                icon: "🌸",
+                message: "Fresh blooms as beautiful as your smile, Amma. You deserve all the beauty in the world! 🌺",
+                svg: `<svg class="w-10 h-10 text-pink-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 22c4.97 0 9-4.03 9-9-4.97 0-9 4.03-9 9zM5.6 10.25c0-1.45 1.18-2.63 2.63-2.63C9.68 7.62 11.1 6.2 11.1 4.75S9.68 1.87 8.23 1.87c-1.45 0-2.63 1.18-2.63 2.63 0 1.45-1.18 2.63-2.63 2.63S.34 8.58.34 10.03s1.18 2.63 2.63 2.63c1.45 0 2.63 1.18 2.63 2.63z"/></svg>`
+            },
+            {
+                name: "Cuddly Teddy Bear",
+                icon: "🧸",
+                message: "A warm hug in teddy form! For all the times I can't be there to hug you myself. 🤗",
+                svg: `<svg class="w-10 h-10 text-amber-700" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>`
+            },
+            {
+                name: "Elegant Necklace",
+                icon: "📿",
+                message: "Something precious for someone precious. You shine brighter than any jewel, Amma! ✨",
+                svg: `<svg class="w-10 h-10 text-purple-600" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`
+            },
+            {
+                name: "Cozy Coffee Mug",
+                icon: "☕",
+                message: "For your morning coffee moments and peaceful reflections. May every sip bring you joy! ☕",
+                svg: `<svg class="w-10 h-10 text-amber-800" fill="currentColor" viewBox="0 0 24 24"><path d="M2 21h20v-2H2v2zM20 8H4V6h16v2zM18.5 3h-13C4.67 3 4 3.67 4 4.5S4.67 6 5.5 6h13c.83 0 1.5-.67 1.5-1.5S19.33 3 18.5 3z"/></svg>`
+            },
+            {
+                name: "Heart Painting",
+                icon: "🎨",
+                message: "Art from the heart, painted with all my love for you. You inspire beauty everywhere! 🎨",
+                svg: `<svg class="w-10 h-10 text-red-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`
+            },
+            {
+                name: "Delicate Bracelet",
+                icon: "💎",
+                message: "A gentle reminder of how much you mean to me, to wear close to your heart. 💖",
+                svg: `<svg class="w-10 h-10 text-indigo-600" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`
+            },
+            {
+                name: "Scented Candle",
+                icon: "🕯️",
+                message: "Light and warmth for your peaceful moments. May it fill your space with serenity! 🕯️",
+                svg: `<svg class="w-10 h-10 text-orange-500" fill="currentColor" viewBox="0 0 24 24"><path d="M9.37 5.51C9.19 6.15 9.1 6.82 9.1 7.5c0 4.08 2.05 7.69 5.2 9.83-.13-.13-.26-.27-.38-.41C12.73 15.81 12 14.15 12 12.5c0-1.65.73-3.31 1.92-4.42.12-.14.25-.28.38-.41C11.15 5.81 9.1 2.2 9.1 7.5c0-.68.09-1.35.27-1.99z"/></svg>`
+            },
+            {
+                name: "Sweet Greeting Card",
+                icon: "💌",
+                message: "Words from my heart to yours. Every day with you is a blessing, dear Amma! 💌",
+                svg: `<svg class="w-10 h-10 text-pink-600" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>`
+            },
+            {
+                name: "Special Gift Bag",
+                icon: "🎁",
+                message: "A surprise bag filled with little treasures, each one chosen with love for you! 🎁",
+                svg: `<svg class="w-10 h-10 text-green-600" fill="currentColor" viewBox="0 0 24 24"><path d="M20 6h-2.18c.11-.31.18-.65.18-1a2.996 2.996 0 0 0-5.5-1.65l-.5.67-.5-.68C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2z"/></svg>`
+            },
+            {
+                name: "Birthday Cake",
+                icon: "🎂",
+                message: "The sweetest celebration for the sweetest person! Happy early birthday, Amma! 🎂",
+                svg: `<svg class="w-10 h-10 text-yellow-600" fill="currentColor" viewBox="0 0 24 24"><path d="M12 6c1.11 0 2-.9 2-2 0-.38-.1-.73-.29-1.03L12 0l-1.71 2.97c-.19.3-.29.65-.29 1.03 0 1.1.89 2 2 2zm4.6 9.99l-1.07-1.07-1.08 1.07c-1.3 1.3-3.58 1.31-4.89 0l-1.07-1.07L7.4 15.99c-.59.59-1.54.59-2.12 0-.59-.59-.59-1.54 0-2.12l1.07-1.07L5.28 11.73c-.59-.59-.59-1.54 0-2.12.59-.59 1.54-.59 2.12 0l1.07 1.07 1.08-1.07c1.3-1.3 3.58-1.31 4.89 0l1.07 1.07 1.07-1.07c.59-.59 1.54-.59 2.12 0 .59.59.59 1.54 0 2.12L17.65 12.8l1.07 1.07c.59.59.59 1.54 0 2.12-.59.59-1.54.59-2.12 0z"/></svg>`
+            }
+        ];
+
+        // Background images for daily rotation
+        const backgrounds = [
+            {
+                url: "https://images.pexels.com/photos/1070850/pexels-photo-1070850.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop",
+                alt: "Soft pink floral background with delicate petals"
+            },
+            {
+                url: "https://images.pixabay.com/photo-2017/02/01/22/02/mountain-landscape-2031539_1280.jpg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop",
+                alt: "Dreamy purple mountain landscape at sunset"
+            },
+            {
+                url: "https://images.unsplash.com/photo-1518709268805-4e9042af2176?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop",
+                alt: "Gentle rose petals scattered on soft fabric"
+            },
+            {
+                url: "https://images.pexels.com/photos/1166209/pexels-photo-1166209.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop",
+                alt: "Pastel watercolor abstract background"
+            },
+            {
+                url: "https://images.pixabay.com/photo-2016/11/29/05/45/astronomy-1867616_1280.jpg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop",
+                alt: "Soft pink and purple sky with stars"
+            }
+        ];
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeCountdown();
+            initializeGiftSystem();
+            initializeDynamicBackground();
+            initializeMobileMenu();
+            initializeParticles();
+        });
+
+        // Countdown functionality
+        function initializeCountdown() {
+            const targetDate = new Date('2025-11-14T00:00:00').getTime();
+            
+            function updateCountdown() {
+                const now = new Date().getTime();
+                const distance = targetDate - now;
+
+                if (distance > 0) {
+                    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                    document.getElementById('days').textContent = days.toString().padStart(2, '0');
+                    document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+                    document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+                    document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+
+                    // Update message based on time remaining
+                    const messageEl = document.getElementById('countdownMessage');
+                    if (days === 0) {
+                        messageEl.textContent = "Today is the day! Happy Birthday, Amma! 🎉";
+                    } else if (days === 1) {
+                        messageEl.textContent = "Just one more day until your special celebration! 💕";
+                    } else if (days <= 7) {
+                        messageEl.textContent = "Less than a week to go! The excitement is building! ✨";
+                    } else {
+                        messageEl.textContent = "Another day closer to your special day! 🌟";
+                    }
+                } else {
+                    // Birthday has arrived!
+                    document.getElementById('days').textContent = '00';
+                    document.getElementById('hours').textContent = '00';
+                    document.getElementById('minutes').textContent = '00';
+                    document.getElementById('seconds').textContent = '00';
+                    document.getElementById('countdownMessage').textContent = "Happy 39th Birthday, Amma! 🎂🎉";
+                    
+                    // Redirect to birthday celebration page
+                    setTimeout(() => {
+                        window.location.href = 'birthday_celebration.html';
+                    }, 3000);
+                }
+            }
+
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+        }
+
+        // Gift system functionality
+        function initializeGiftSystem() {
+            const giftBox = document.getElementById('giftBox');
+            const giftReveal = document.getElementById('giftReveal');
+            const alreadyOpened = document.getElementById('alreadyOpened');
+            const newGiftBtn = document.getElementById('newGiftBtn');
+
+            // Check if today's gift has been opened
+            const today = new Date().toDateString();
+            const openedGifts = JSON.parse(localStorage.getItem('openedGifts') || '{}');
+
+            if (openedGifts[today]) {
+                giftBox.style.display = 'none';
+                alreadyOpened.style.display = 'block';
+            } else {
+                giftBox.addEventListener('click', openTodaysGift);
+            }
+
+            newGiftBtn.addEventListener('click', function() {
+                // Reset for demo purposes (in real app, this would be time-based)
+                localStorage.removeItem('openedGifts');
+                location.reload();
+            });
+
+            function openTodaysGift() {
+                // Get today's gift (rotate through gifts based on day of year)
+                const dayOfYear = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
+                const giftIndex = dayOfYear % gifts.length;
+                const todaysGift = gifts[giftIndex];
+
+                // Hide gift box and show reveal
+                giftBox.style.display = 'none';
+                giftReveal.style.display = 'block';
+
+                // Populate gift details
+                document.getElementById('giftIcon').innerHTML = todaysGift.svg;
+                document.getElementById('giftName').textContent = todaysGift.name;
+                document.getElementById('giftMessage').textContent = todaysGift.message;
+
+                // Mark as opened
+                openedGifts[today] = {
+                    ...todaysGift,
+                    openedAt: new Date().toISOString()
+                };
+                localStorage.setItem('openedGifts', JSON.stringify(openedGifts));
+
+                // Add celebration animation
+                giftReveal.classList.add('animate-celebration');
+            }
+        }
+
+        // Dynamic background system
+        function initializeDynamicBackground() {
+            const backgroundImg = document.getElementById('backgroundImage');
+            
+            // Rotate background based on day of year
+            const dayOfYear = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
+            const backgroundIndex = dayOfYear % backgrounds.length;
+            const todaysBackground = backgrounds[backgroundIndex];
+
+            backgroundImg.src = todaysBackground.url;
+            backgroundImg.alt = todaysBackground.alt;
+        }
+
+        // Mobile menu functionality
+        function initializeMobileMenu() {
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Close menu when clicking outside
+            document.addEventListener('click', function(event) {
+                if (!mobileMenuBtn.contains(event.target) && !mobileMenu.contains(event.target)) {
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        }
+
+        // Particle animation system
+        function initializeParticles() {
+            const particles = document.querySelectorAll('.particle');
+            
+            particles.forEach((particle, index) => {
+                // Random positioning
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                
+                // Random animation delay
+                particle.style.animationDelay = (Math.random() * 3) + 's';
+                
+                // Floating animation
+                setInterval(() => {
+                    particle.style.transform = `translate(${Math.random() * 20 - 10}px, ${Math.random() * 20 - 10}px)`;
+                }, 3000 + (index * 500));
+            });
+        }
+
+        // Add touch feedback for mobile
+        if ('ontouchstart' in window) {
+            document.addEventListener('touchstart', function() {}, {passive: true});
+        }
+
+        // Service Worker registration for PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(function(registration) {
+                        console.log('SW registered: ', registration);
+                    })
+                    .catch(function(registrationError) {
+                        console.log('SW registration failed: ', registrationError);
+                    });
+            });
+        }
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>
